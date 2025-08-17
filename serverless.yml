@@ -1,0 +1,58 @@
+service: users-crud-api
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  stage: ${opt:stage, 'dev'}
+  region: ${opt:region, 'us-east-1'}
+  environment:
+    MONGODB_URI: ${env:MONGODB_URI, 'mongodb://localhost:27017/users_db'}
+    NODE_ENV: ${opt:stage, 'dev'}
+  httpApi:
+    cors: true
+
+functions:
+  # Create User
+  createUser:
+    handler: handlers/create.handler
+    events:
+      - httpApi:
+          path: /users
+          method: post
+
+  # Get All Users
+  getAllUsers:
+    handler: handlers/list.handler
+    events:
+      - httpApi:
+          path: /users
+          method: get
+
+  # Get User by ID
+  getUserById:
+    handler: handlers/view.handler
+    events:
+      - httpApi:
+          path: /users/{id}
+          method: get
+
+  # Update User
+  updateUser:
+    handler: handlers/update.handler
+    events:
+      - httpApi:
+          path: /users/{id}
+          method: put
+
+  # Delete User
+  deleteUser:
+    handler: handlers/delete.handler
+    events:
+      - httpApi:
+          path: /users/{id}
+          method: delete
+
+plugins:
+  - serverless-offline

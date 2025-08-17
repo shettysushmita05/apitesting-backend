@@ -1,0 +1,34 @@
+{
+  "name": "users-crud-api",
+  "version": "1.0.0",
+  "description": "Serverless CRUD API for Users with MongoDB",
+  "main": "src/handlers/users.js",
+  "scripts": {
+    "dev": "sls offline",
+    "deploy": "sls deploy",
+    "remove": "sls remove",
+    "logs": "sls logs -f",
+    "test": "jest"
+  },
+  "dependencies": {
+    "mongoose": "^7.5.0",
+    "validator": "^13.9.0"
+  },
+  "devDependencies": {
+    "serverless": "^3.34.0",
+    "serverless-offline": "^12.0.4",
+    "jest": "^29.6.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "serverless",
+    "lambda",
+    "mongodb",
+    "crud",
+    "api"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

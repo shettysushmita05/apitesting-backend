@@ -1,0 +1,5 @@
+node_modules
+env
+docs/hooks.log
+docs/__pycache__/hooks.cpython-311.pyc
+docs/dredd-tests/users.xml

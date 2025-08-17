@@ -6,7 +6,7 @@ provider:
   name: aws
   runtime: nodejs18.x
   stage: ${opt:stage, 'dev'}
-  region: ${opt:region, 'us-east-1'}
+  region: ${opt:region, 'us-east-1'} 
   environment:
     MONGODB_URI: ${env:MONGODB_URI, 'mongodb://localhost:27017/users_db'}
     NODE_ENV: ${opt:stage, 'dev'}
